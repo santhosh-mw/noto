@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  * {
+    @apply box-border;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  html {
+    @apply scroll-smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top left, rgba(255, 196, 142, 0.45), transparent 24%),
+      radial-gradient(circle at 80% 10%, rgba(123, 211, 255, 0.35), transparent 22%),
+      radial-gradient(circle at bottom right, rgba(255, 147, 187, 0.28), transparent 26%),
+      linear-gradient(180deg, #fff9ef 0%, #f7f3ea 52%, #eef5ff 100%);
+    color: #18181b;
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  ::selection {
+    background: rgba(15, 23, 42, 0.12);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .bg-dot-grid {
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .bg-paper-grid {
+    background-image:
+      linear-gradient(rgba(24, 24, 27, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(24, 24, 27, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .bg-noise {
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.55) 0.7px, transparent 0.7px),
+      radial-gradient(rgba(24, 24, 27, 0.03) 0.7px, transparent 0.7px);
+    background-position: 0 0, 14px 14px;
+    background-size: 28px 28px;
+  }
+
+  .shadow-board {
+    box-shadow:
+      0 24px 80px rgba(66, 39, 0, 0.08),
+      0 3px 0 rgba(255, 255, 255, 0.8) inset;
+  }
+
+  .shadow-note {
+    box-shadow:
+      0 18px 36px rgba(73, 38, 6, 0.12),
+      0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  }
+
+  .glassmorphism {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(228, 216, 198, 0.65);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 89, 58, 0.38);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
 }
